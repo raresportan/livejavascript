@@ -8,6 +8,8 @@ self.addEventListener('fetch', function (evt) {
     // Only GET requests can be cached. Let everything else (e.g. analytics
     // POSTs) go straight to the network, untouched and sent exactly once.
     if (evt.request.method !== 'GET') return;
+    // Never cache the analytics script, so updates to it apply right away.
+    if (new URL(evt.request.url).pathname.startsWith('/murmur/')) return;
     evt.respondWith(fromCacheOrNetwork(evt.request));
     evt.waitUntil(update(evt.request));
 });

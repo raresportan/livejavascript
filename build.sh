@@ -19,6 +19,7 @@ cp *.jpg dist/
 cp manifest.webmanifest dist/
 cp sw.js dist/
 cp robots.txt dist/
+cp _redirects dist/
 
 # https://www.npmjs.com/package/minify (pinned: v14 produces a broken editor.js)
 npx --yes minify@6.0.1 styles.css > dist/styles.css
